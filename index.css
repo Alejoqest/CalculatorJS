@@ -1,0 +1,135 @@
+:root {
+  --f: rgb(250, 251, 212);
+  --f-t: rgba(250, 251, 212, 0.5);
+  --f-e: rgb(0, 0, 0);
+  --bg: rgb(6, 39, 67);
+  --bt-bg: rgb(106, 116, 192);
+  --bt-bg-c: rgb(17, 63, 103);
+  --bt-bg-2: rgb(56, 89, 139);
+  --bt-bg-3: rgb(178, 235, 249);
+  --bt-bg-3-h: rgb(174, 161, 234);
+  --bt-bg-3-c: rgb(140, 84, 161);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg);
+}
+
+.body {
+  width: 50%;
+}
+
+.display-area {
+  width: 100%;
+  display: flex;
+  justify-content: end;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+input {
+  text-align: end;
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  color: var(--f);
+  font-size: xx-large;
+}
+
+#history {
+  color: var(--f-t);
+  font-size: larger;
+}
+
+.btn-area {
+  display: grid;
+  grid-gap: 0.15rem;
+  grid-template-columns: auto auto auto auto;
+  grid-template-rows: auto auto auto auto auto;
+}
+
+.reset {
+  grid-area: 1 / span 2;
+}
+
+.btn {
+  padding: 1rem;
+  color: var(--f);
+  border: 0.25rem solid transparent;
+  border-radius: 1rem;
+  font-size: large;
+}
+
+.btn-1 {
+  background-color: var(--bt-bg);
+}
+
+.btn-1:hover {
+  background-color: var(--bt-bg-2);
+}
+
+.btn-1:active {
+  background-color: var(--bt-bg-c);
+}
+
+.btn-2 {
+  background-color: var(--bt-bg-2);
+}
+
+.btn-2:hover {
+  background-color: var(--bt-bg);
+}
+
+.btn-2:active {
+  background-color: var(--bt-bg-2);
+}
+
+.btn-3 {
+  color: var(--f-e);
+  background-color: var(--bt-bg-3);
+}
+
+.btn-3:hover {
+  background-color: var(--bt-bg-3-h);
+}
+
+.btn-3:active {
+  background-color: var(--bt-bg-3-c);
+}
+
+.erase {
+  grid-row: 1;
+  grid-column: 3;
+}
+
+.calc {
+  grid-column: 4;
+}
+
+.add {
+  grid-row: 1;
+}
+
+.sub {
+  grid-row: 2;
+}
+
+.mul {
+  grid-row: 3;
+}
+
+.div {
+  grid-row: 4;
+}
+
+.result {
+  grid-column: 4;
+  grid-row: 5;
+}
+
+.long {
+  grid-column: span 3;
+}
