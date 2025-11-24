@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
 :root {
   --f: rgb(250, 251, 212);
   --f-t: rgba(250, 251, 212, 0.5);
@@ -9,6 +11,10 @@
   --bt-bg-3: rgb(178, 235, 249);
   --bt-bg-3-h: rgb(174, 161, 234);
   --bt-bg-3-c: rgb(140, 84, 161);
+}
+
+* {
+  font-family: 'Roboto', Arial, Helvetica, sans-serif;
 }
 
 body {
