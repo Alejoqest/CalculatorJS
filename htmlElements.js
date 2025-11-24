@@ -1,0 +1,22 @@
+export const elements = {
+  display: document.querySelector("#display"),
+  historyDisplay: document.querySelector("#history"),
+  area: document.querySelector(".btn-area"),
+};
+
+export const setEvents = (funNum, funType, funRes, funDel, funEra, funIn) => {
+  elements.area.addEventListener("click", (e) => {
+    const btn = e.target.closest(".btn");
+    if (!btn) return;
+    btn.classList.contains("num")
+      ? funNum(btn)
+      : btn.classList.contains("calc")
+      ? funType(btn)
+      : btn.classList.contains("result")
+      ? funRes(btn)
+      : btn.classList.contains("reset")
+      ? funDel(btn)
+      : funEra(btn);
+  });
+  elements.display.addEventListener("change", funIn);
+};

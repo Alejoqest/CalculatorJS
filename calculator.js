@@ -1,4 +1,5 @@
-import { createCalc, getDisplay, setBtnClear, setHistoryInput } from "./html.js";
+import { getDisplay, setBtnClear, setHistoryInput } from "./html.js";
+import { setEvents } from "./htmlElements.js";
 
 export const runCalculator = () => {
   let history = "";
@@ -33,8 +34,8 @@ export const runCalculator = () => {
     setBtnClear(type == "" ? true : false);
   };
 
-  const handleNum = (e) => {
-    const value = e.target.innerText;
+  const handleNum = (cell) => {
+    const value = cell.innerText;
     let number = type ? sn : fn;
     const addNum = type ? setSn : setFn;
     number = `${number + value}`;
@@ -43,13 +44,13 @@ export const runCalculator = () => {
     setDisplay();
   };
 
-  const handleType = (e) => {
-    const value = e.target.innerText;
+  const handleType = (cell) => {
+    const value = cell.innerText;
     setType(value);
     setDisplay();
   };
 
-  const handleResult = (e) => {
+  const handleResult = () => {
     if (!type || !sn) return;
 
     const add = (a, b) => {
@@ -95,8 +96,8 @@ export const runCalculator = () => {
     setDisplay();
   };
 
-  const handleRestart = (e) => {
-    const content = e.target.innerText;
+  const handleRestart = (cell) => {
+    const content = cell.innerText;
     if (!content.includes("E")) {
       fn = "";
       type = "";
@@ -107,7 +108,7 @@ export const runCalculator = () => {
     setDisplay();
   };
 
-  const handleRemoval = (e) => {
+  const handleRemoval = () => {
     if (type && sn == "") {
       type = "";
       setDisplay();
@@ -142,14 +143,13 @@ export const runCalculator = () => {
   };
 
  const runApp = () => {
-    createCalc(
-      handleNum,
+    setEvents(handleNum,
       handleType,
       handleResult,
       handleRestart,
       handleRemoval,
       handleInput
-    );
+    )
     setDisplay();
   };
 

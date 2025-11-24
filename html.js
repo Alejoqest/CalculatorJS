@@ -1,6 +1,6 @@
 import { btns } from "./btn.js";
 
-export const createCalc = (funNum, funType, funRes, funDel, funEra, funIn) => {
+/*export const createCalc = (funNum, funType, funRes, funDel, funEra, funIn) => {
   const calc = document.createElement("div");
   const displaySpace = document.createElement("div");
   const btnspace = document.createElement("div");
@@ -36,9 +36,9 @@ export const createCalc = (funNum, funType, funRes, funDel, funEra, funIn) => {
   }
 
   document.body.appendChild(calc);
-};
+};*/
 
-const setButton = (content, fun, classes) => {
+/*const setButton = (content, fun, classes) => {
   const btn = document.createElement("button");
   btn.innerText = content;
   btn.classList.add(...classes);
@@ -51,7 +51,7 @@ const setInput = (idName, disabled) => {
   input.id = idName;
   input.disabled = disabled;
   return input;
-};
+};*/
 
 export const getDisplay = () => {
   return document.querySelector("input#display");
