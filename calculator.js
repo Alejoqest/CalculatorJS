@@ -1,4 +1,4 @@
-import { getDisplay, setBtnClear, setHistoryInput } from "./html.js";
+import { getDisplay, setBtnClear, setDisplay, setHistoryInput } from "./html.js";
 import { setEvents } from "./htmlElements.js";
 
 export const runCalculator = () => {
@@ -6,13 +6,6 @@ export const runCalculator = () => {
   let type = "";
   let fn = "";
   let sn = "";
-
-  const setDisplay = () => {
-    const display = getDisplay();
-    display.value = `${
-      (fn ? fn : "0") + (type ? ` ${type}` : "") + (sn ? ` ${sn}` : "")
-    }`;
-  };
 
   const setHistory = (a, b, type) => {
     history = `${a} ${type} ${b}`;
@@ -41,13 +34,13 @@ export const runCalculator = () => {
     number = `${number + value}`;
     if (value == "0" && (number == "0" || number == "")) return;
     addNum(number);
-    setDisplay();
+    setDisplay(fn, type, sn);
   };
 
   const handleType = (cell) => {
     const value = cell.innerText;
     setType(value);
-    setDisplay();
+    setDisplay(fn, type, sn);
   };
 
   const handleResult = () => {
@@ -93,7 +86,7 @@ export const runCalculator = () => {
     sn = "";
 
     setHistory(pastType.a, pastType.b, pastType.type);
-    setDisplay();
+    setDisplay(fn, type, sn);
   };
 
   const handleRestart = (cell) => {
@@ -105,20 +98,20 @@ export const runCalculator = () => {
     }
     const restartValue = type && !sn ? setType : type ? setSn : setFn;
     restartValue("");
-    setDisplay();
+    setDisplay(fn, type, sn);
   };
 
   const handleRemoval = () => {
     if (type && sn == "") {
       type = "";
-      setDisplay();
+      setDisplay(fn, type, sn);
       return;
     }
     let value = type ? sn : fn;
     let removeNum = type ? setSn : setFn;
     value = `${value}`.slice(0, -1);
     removeNum(value);
-    setDisplay();
+    setDisplay(fn, type, sn);
   };
 
   const handleInput = (e) => {
@@ -131,7 +124,7 @@ export const runCalculator = () => {
         fn = content[0].trim();
         sn = content[1].trim() || "";
         type = t;
-        setDisplay();
+        setDisplay(fn, type, sn);
         return;
       }
     }
@@ -139,7 +132,7 @@ export const runCalculator = () => {
     setFn(input.trim());
     setType("");
     setSn("");
-    setDisplay();
+    setDisplay(fn, type, sn);
   };
 
  const runApp = () => {
@@ -150,7 +143,7 @@ export const runCalculator = () => {
       handleRemoval,
       handleInput
     )
-    setDisplay();
+    setDisplay(fn, type, sn);
   };
 
   runApp()
