@@ -134,7 +134,6 @@ export const runCalculator = () => {
     for (const t of types) {
       if (input.includes(t)) {
         const content = input.split(t);
-        console.log(content[0].trim())
         setFn(content[0].trim());
         setSn(content[1].trim() || "")
         setType(t);
@@ -143,9 +142,9 @@ export const runCalculator = () => {
       }
     }
 
-    setFn(input.trim());
-    setType("");
     setSn("");
+    setType("");
+    setFn(input.trim());
     setDisplay(fn, type, sn);
   };
 
