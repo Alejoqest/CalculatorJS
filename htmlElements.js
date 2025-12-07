@@ -2,6 +2,7 @@ export const elements = {
   display: document.querySelector("#display"),
   historyDisplay: document.querySelector("#history"),
   area: document.querySelector(".btn-area"),
+  resetBtn: document.querySelector(".reset"),
   error: document.querySelector(".error")
 };
 

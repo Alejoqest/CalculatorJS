@@ -1,5 +1,4 @@
 import {
-  getDisplay,
   setBtnClear,
   setDisplay,
   setError,
