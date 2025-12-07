@@ -128,6 +128,7 @@ export const runCalculator = () => {
   };
 
   const handleInput = (e) => {
+    setError("");
     let input = e.target.value;
     input = input.replace(/[^xX0-9+÷-]/g, "");
     const types = ["+", "-", "x", "÷"];
