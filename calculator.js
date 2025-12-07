@@ -7,7 +7,6 @@ import {
 import { setEvents } from "./htmlElements.js";
 
 export const runCalculator = () => {
-  let history = "";
   let type = "";
   let fn = "";
   let sn = "";
@@ -135,9 +134,10 @@ export const runCalculator = () => {
     for (const t of types) {
       if (input.includes(t)) {
         const content = input.split(t);
-        fn = content[0].trim();
-        sn = content[1].trim() || "";
-        type = t;
+        console.log(content[0].trim())
+        setFn(content[0].trim());
+        setSn(content[1].trim() || "")
+        setType(t);
         setDisplay(fn, type, sn);
         return;
       }
@@ -158,7 +158,7 @@ export const runCalculator = () => {
       handleRemoval,
       handleInput
     );
-    setHistoryInputInput(fn,sn, type);
+    setHistoryInput(fn,sn, type);
     setDisplay(fn, type, sn);
   };
 
