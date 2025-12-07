@@ -10,9 +10,14 @@ export const setBtnClear = (isEmpty) => {
   elements.resetBtn.innerText = isEmpty ? "C" : "CE";
 };
 
-export const setHistoryInput = (value) => {
+/*export const setHistoryInput = (value) => {
   const display = document.querySelector("input#history");
   display.value = value;
+}*/
+
+export const setHistoryInput = (fn, sn, type) => {
+  const history = `${fn} ${type} ${sn}`;
+  elements.historyDisplay.value = history;
 }
 
 export const setError = (error) => {

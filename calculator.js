@@ -12,11 +12,6 @@ export const runCalculator = () => {
   let fn = "";
   let sn = "";
 
-  const setHistory = (a, b, type) => {
-    history = `${a} ${type} ${b}`;
-    setHistoryInput(history);
-  };
-
   const setFn = (value) => {
     fn = value;
     setBtnClear(fn == "" ? true : false);
@@ -100,7 +95,7 @@ export const runCalculator = () => {
       type = "";
       sn = "";
 
-      setHistory(pastType.a, pastType.b, pastType.type);
+      setHistoryInput(pastType.a, pastType.b, pastType.type);
       setDisplay(fn, type, sn);
     } catch (error) {
       setError(error);
@@ -163,7 +158,7 @@ export const runCalculator = () => {
       handleRemoval,
       handleInput
     );
-    setHistory(fn,sn, type);
+    setHistoryInputInput(fn,sn, type);
     setDisplay(fn, type, sn);
   };
 
