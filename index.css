@@ -50,6 +50,11 @@ input:invalid {
   color: var(--e);
 }
 
+input:focus {
+  border: none;
+  outline: none;
+}
+
 .error {
   height: 32px;
   font-size: x-large;
