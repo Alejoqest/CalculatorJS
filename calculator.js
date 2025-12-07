@@ -33,6 +33,7 @@ export const runCalculator = () => {
   };
 
   const handleNum = (cell) => {
+    setError("");
     const value = cell.innerText;
     let number = type ? sn : fn;
     const addNum = type ? setSn : setFn;
@@ -43,6 +44,7 @@ export const runCalculator = () => {
   };
 
   const handleType = (cell) => {
+    setError("");
     const value = cell.innerText;
     setType(value);
     setDisplay(fn, type, sn);
