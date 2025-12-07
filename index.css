@@ -5,6 +5,7 @@
   --f-t: rgba(250, 251, 212, 0.5);
   --f-e: rgb(0, 0, 0);
   --bg: rgb(6, 39, 67);
+  --e:  rgb(178, 62, 62);
   --bt-bg: rgb(106, 116, 192);
   --bt-bg-c: rgb(17, 63, 103);
   --bt-bg-2: rgb(56, 89, 139);
@@ -43,6 +44,16 @@ input {
   border: none;
   color: var(--f);
   font-size: xx-large;
+}
+
+input:invalid {
+  color: var(--e);
+}
+
+.error {
+  height: 32px;
+  font-size: x-large;
+  color: var(--e);
 }
 
 #history {

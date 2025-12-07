@@ -2,6 +2,7 @@ export const elements = {
   display: document.querySelector("#display"),
   historyDisplay: document.querySelector("#history"),
   area: document.querySelector(".btn-area"),
+  error: document.querySelector(".error")
 };
 
 export const setEvents = (funNum, funType, funRes, funDel, funEra, funIn) => {

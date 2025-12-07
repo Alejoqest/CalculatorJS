@@ -1,4 +1,10 @@
-import { getDisplay, setBtnClear, setDisplay, setHistoryInput } from "./html.js";
+import {
+  getDisplay,
+  setBtnClear,
+  setDisplay,
+  setError,
+  setHistoryInput,
+} from "./html.js";
 import { setEvents } from "./htmlElements.js";
 
 export const runCalculator = () => {
@@ -32,7 +38,7 @@ export const runCalculator = () => {
     let number = type ? sn : fn;
     const addNum = type ? setSn : setFn;
     number = `${number + value}`;
-    if (value == "0" && (number == "0" || number == "")) return;
+    if (value == "0" && !type && (number == "0" || number == "")) return;
     addNum(number);
     setDisplay(fn, type, sn);
   };
@@ -63,30 +69,41 @@ export const runCalculator = () => {
 
     const div = (a, b) => {
       if (b == 0) throw new Error("No se puede dividir por 0");
-      return a / b;
+
+      const res = a / b;
+
+      if (Math.floor(res) !== res)
+        throw new Error("El resultado no es aceptable");
+
+      return res;
     };
 
-    const result =
-      type == "+"
-        ? add(fn, sn)
-        : type == "-"
-        ? sub(fn, sn)
-        : type == "x"
-        ? mul(fn, sn)
-        : div(fn, sn);
+    try {
+      setError("");
+      const result =
+        type == "+"
+          ? add(fn, sn)
+          : type == "-"
+          ? sub(fn, sn)
+          : type == "x"
+          ? mul(fn, sn)
+          : div(fn, sn);
 
-    const pastType = {
-      a: fn,
-      b: sn,
-      type: type,
-    };
+      const pastType = {
+        a: fn,
+        b: sn,
+        type: type,
+      };
 
-    fn = result;
-    type = "";
-    sn = "";
+      fn = result;
+      type = "";
+      sn = "";
 
-    setHistory(pastType.a, pastType.b, pastType.type);
-    setDisplay(fn, type, sn);
+      setHistory(pastType.a, pastType.b, pastType.type);
+      setDisplay(fn, type, sn);
+    } catch (error) {
+      setError(error);
+    }
   };
 
   const handleRestart = (cell) => {
@@ -98,6 +115,7 @@ export const runCalculator = () => {
     }
     const restartValue = type && !sn ? setType : type ? setSn : setFn;
     restartValue("");
+    setError("")
     setDisplay(fn, type, sn);
   };
 
@@ -135,16 +153,18 @@ export const runCalculator = () => {
     setDisplay(fn, type, sn);
   };
 
- const runApp = () => {
-    setEvents(handleNum,
+  const runApp = () => {
+    setEvents(
+      handleNum,
       handleType,
       handleResult,
       handleRestart,
       handleRemoval,
       handleInput
-    )
+    );
+    setHistory(fn,sn, type);
     setDisplay(fn, type, sn);
   };
 
-  runApp()
+  runApp();
 };

@@ -19,3 +19,8 @@ export const setHistoryInput = (value) => {
   const display = document.querySelector("input#history");
   display.value = value;
 }
+
+export const setError = (error) => {
+  elements.display.setCustomValidity(error);
+  elements.error.innerText = error;
+}
