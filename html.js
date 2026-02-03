@@ -15,18 +15,34 @@ export const setHistoryInput = (fn, sn, type) => {
   elements.historyDisplay.value = history;
 };
 
+
 export const setList = (history) => {
   if (!history.length) {
     elements.historyList.innerHTML = `<p>No hay historial todavia</p>`;
+    return;
   }
-  for (const h of history) {
-    elements.historyList.innerHTML = 
-    `<div>
-    <h2>${h.a} ${h.type} ${h.b}</h2>
-    <h3>${h.result}</h3>
-    <div>`;
+
+  elements.historyList.innerHTML = '';
+
+  for (let i = history.length - 1; i >= 0; i--) {
+    elements.historyList.append(createHistoryElement(history[i], i));
   }
 };
+
+const createHistoryElement = (data, index = 0) => {
+  const div = document.createElement("div");
+  const operation = document.createElement("h2");
+  const result = document.createElement("h3");
+
+  div.dataset.index = index;
+
+  operation.innerText = `${data.a} ${data.type} ${data.b}`;
+
+  result.innerText = data.result;
+
+  div.append(operation, result);
+  return div;
+}
 
 export const setError = (error) => {
   elements.display.setCustomValidity(error);
