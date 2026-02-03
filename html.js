@@ -35,6 +35,12 @@ const createHistoryElement = (data, index = 0) => {
   const result = document.createElement("h3");
 
   div.dataset.index = index;
+  div.dataset.a = data.a;
+  div.dataset.b = data.b;
+  div.dataset.type = data.type;
+  div.dataset.result = data.result;
+
+  div.classList.add("history-item")
 
   operation.innerText = `${data.a} ${data.type} ${data.b}`;
 

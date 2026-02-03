@@ -5,7 +5,7 @@ import {
   setHistoryInput,
   setList,
 } from "./html.js";
-import { setEvents } from "./htmlElements.js";
+import { elements, setEvents } from "./htmlElements.js";
 
 export const runCalculator = () => {
   let type = "";
@@ -105,6 +105,14 @@ export const runCalculator = () => {
     }
   };
 
+  const takefromHistory = (element) => {
+    fn = element.dataset.result;
+    type = "";
+    sn = "";
+    setHistoryInput(element.dataset.a, element.dataset.b, element.dataset.type);
+    setDisplay(fn, type, sn);
+  };
+
   const addHistory = (a, b, type, result) => {
     const h = { a, b, type, result };
     history.push(h);
@@ -173,6 +181,7 @@ export const runCalculator = () => {
       handleRemoval,
       handleInput,
       resetHistory,
+      takefromHistory,
     );
     setHistoryInput(fn, sn, type);
     setDisplay(fn, type, sn);
