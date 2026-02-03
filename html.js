@@ -31,8 +31,8 @@ export const setList = (history) => {
 
 const createHistoryElement = (data, index = 0) => {
   const div = document.createElement("div");
-  const operation = document.createElement("h2");
-  const result = document.createElement("h3");
+  const operation = document.createElement("h3");
+  const result = document.createElement("h2");
 
   div.dataset.index = index;
   div.dataset.a = data.a;
@@ -42,7 +42,7 @@ const createHistoryElement = (data, index = 0) => {
 
   div.classList.add("history-item")
 
-  operation.innerText = `${data.a} ${data.type} ${data.b}`;
+  operation.innerText = `${data.a} ${data.type} ${data.b} =`;
 
   result.innerText = data.result;
 
