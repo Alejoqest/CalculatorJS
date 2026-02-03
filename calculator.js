@@ -3,6 +3,7 @@ import {
   setDisplay,
   setError,
   setHistoryInput,
+  setList,
 } from "./html.js";
 import { setEvents } from "./htmlElements.js";
 
@@ -10,6 +11,7 @@ export const runCalculator = () => {
   let type = "";
   let fn = "";
   let sn = "";
+  const history = [];
 
   const setFn = (value) => {
     fn = value;
@@ -90,6 +92,8 @@ export const runCalculator = () => {
         type: type,
       };
 
+      addHistory(fn, sn, type, result);
+
       fn = result;
       type = "";
       sn = "";
@@ -100,6 +104,13 @@ export const runCalculator = () => {
       setError(error);
     }
   };
+
+  const addHistory = (a, b, type, result) => {
+    const h = {a, b, type, result};
+    console.log(h)
+    history.push(h);
+    setList(history)
+  }
 
   const handleRestart = (cell) => {
     const content = cell.innerText;

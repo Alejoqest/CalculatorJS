@@ -3,7 +3,8 @@ export const elements = {
   historyDisplay: document.querySelector("#history"),
   area: document.querySelector(".btn-area"),
   resetBtn: document.querySelector(".reset"),
-  error: document.querySelector(".error")
+  error: document.querySelector(".error"),
+  historyList: document.querySelector(".history-list")
 };
 
 export const setEvents = (funNum, funType, funRes, funDel, funEra, funIn) => {
