@@ -16,7 +16,7 @@ export const setEvents = (
   funEra,
   funIn,
   resetHistory,
-  funHistory
+  funHistory,
 ) => {
   elements.area.addEventListener("click", (e) => {
     const btn = e.target.closest(".btn");
@@ -36,6 +36,6 @@ export const setEvents = (
   elements.historyList.addEventListener("click", (e) => {
     const item = e.target.closest(".history-item");
     if (!item) return;
-    funHistory(item)
-  })
+    funHistory(item);
+  });
 };

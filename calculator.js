@@ -5,7 +5,7 @@ import {
   setHistoryInput,
   setList,
 } from "./html.js";
-import { elements, setEvents } from "./htmlElements.js";
+import { setEvents } from "./htmlElements.js";
 
 export const runCalculator = () => {
   let type = "";
