@@ -81,10 +81,10 @@ export const runCalculator = () => {
         type == "+"
           ? add(fn, sn)
           : type == "-"
-          ? sub(fn, sn)
-          : type == "x"
-          ? mul(fn, sn)
-          : div(fn, sn);
+            ? sub(fn, sn)
+            : type == "x"
+              ? mul(fn, sn)
+              : div(fn, sn);
 
       const pastType = {
         a: fn,
@@ -106,11 +106,15 @@ export const runCalculator = () => {
   };
 
   const addHistory = (a, b, type, result) => {
-    const h = {a, b, type, result};
-    console.log(h)
+    const h = { a, b, type, result };
     history.push(h);
-    setList(history)
-  }
+    setList(history);
+  };
+
+  const resetHistory = () => {
+    history.length = 0;
+    setList(history);
+  };
 
   const handleRestart = (cell) => {
     const content = cell.innerText;
@@ -121,7 +125,7 @@ export const runCalculator = () => {
     }
     const restartValue = type && !sn ? setType : type ? setSn : setFn;
     restartValue("");
-    setError("")
+    setError("");
     setDisplay(fn, type, sn);
   };
 
@@ -147,7 +151,7 @@ export const runCalculator = () => {
       if (input.includes(t)) {
         const content = input.split(t);
         setFn(content[0].trim());
-        setSn(content[1].trim() || "")
+        setSn(content[1].trim() || "");
         setType(t);
         setDisplay(fn, type, sn);
         return;
@@ -167,9 +171,10 @@ export const runCalculator = () => {
       handleResult,
       handleRestart,
       handleRemoval,
-      handleInput
+      handleInput,
+      resetHistory,
     );
-    setHistoryInput(fn,sn, type);
+    setHistoryInput(fn, sn, type);
     setDisplay(fn, type, sn);
   };
 

@@ -4,22 +4,32 @@ export const elements = {
   area: document.querySelector(".btn-area"),
   resetBtn: document.querySelector(".reset"),
   error: document.querySelector(".error"),
-  historyList: document.querySelector(".history-list")
+  historyList: document.querySelector(".history-list"),
+  historyResetBtn: document.querySelector(".history-btn"),
 };
 
-export const setEvents = (funNum, funType, funRes, funDel, funEra, funIn) => {
+export const setEvents = (
+  funNum,
+  funType,
+  funRes,
+  funDel,
+  funEra,
+  funIn,
+  resetHistory,
+) => {
   elements.area.addEventListener("click", (e) => {
     const btn = e.target.closest(".btn");
     if (!btn) return;
     btn.classList.contains("num")
       ? funNum(btn)
       : btn.classList.contains("calc")
-      ? funType(btn)
-      : btn.classList.contains("result")
-      ? funRes(btn)
-      : btn.classList.contains("reset")
-      ? funDel(btn)
-      : funEra(btn);
+        ? funType(btn)
+        : btn.classList.contains("result")
+          ? funRes(btn)
+          : btn.classList.contains("reset")
+            ? funDel(btn)
+            : funEra(btn);
   });
   elements.display.addEventListener("change", funIn);
+  elements.historyResetBtn.addEventListener("click", resetHistory);
 };
