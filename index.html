@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Calculadora</title>
     <link rel="stylesheet" href="index.css" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
   </head>
   <body>
     <div class="body">
       <div class="display-area">
+        <button id="show-history" class="history-btn"><i class='bx bx-history' ></i></button>
         <input id="history" disabled="" /><br /><input id="display" />
         <p class="error"></p>
       </div>
@@ -32,12 +34,12 @@
         <button class="erase btn btn-2">&lt;</button>
       </div>
     </div>
-    <div class="history-section">
+    <div class="history-section hidden">
       <div class="history-list">
         <p>No hay historial todavia</p>
       </div>
       <div class="history-reset">
-        <button class="history-btn">&#10227;</button>
+        <button id="btn-reset-history" class="history-btn"><i class='bx bx-trash' ></i></button>
       </div>
     </div>
 

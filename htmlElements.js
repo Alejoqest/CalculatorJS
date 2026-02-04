@@ -4,8 +4,10 @@ export const elements = {
   area: document.querySelector(".btn-area"),
   resetBtn: document.querySelector(".reset"),
   error: document.querySelector(".error"),
+  history: document.querySelector(".history-section"),
   historyList: document.querySelector(".history-list"),
-  historyResetBtn: document.querySelector(".history-btn"),
+  historyResetBtn: document.querySelector("#btn-reset-history.history-btn"),
+  historyBtn: document.querySelector("#show-history")
 };
 
 export const setEvents = (
@@ -38,4 +40,8 @@ export const setEvents = (
     if (!item) return;
     funHistory(item);
   });
+  elements.historyBtn.addEventListener("click", () => {
+    const i = elements.history.classList.toggle("hidden")
+    elements.historyResetBtn.style.display = i ? 'none' : 'initial';
+  })
 };
