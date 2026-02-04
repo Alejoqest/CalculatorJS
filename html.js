@@ -17,12 +17,15 @@ export const setHistoryInput = (fn, sn, type) => {
 
 
 export const setList = (history) => {
+  elements.historyList.innerHTML = '';
+  
   if (!history.length) {
-    elements.historyList.innerHTML = `<p>No hay historial todavia</p>`;
+    const emptyWarn = document.createElement("p");
+    emptyWarn.innerText = 'No hay historial todavia';
+    elements.historyList.append(emptyWarn);
     return;
   }
 
-  elements.historyList.innerHTML = '';
 
   for (let i = history.length - 1; i >= 0; i--) {
     elements.historyList.append(createHistoryElement(history[i], i));

@@ -154,7 +154,7 @@ export class Calculator {
 
   resetHistory = () => {
     this.history.length = 0;
-    setList(history);
+    setList(this.history);    
   };
 
   handleRestart = (cell) => {
