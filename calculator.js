@@ -7,47 +7,80 @@ import {
 } from "./html.js";
 import { setEvents } from "./htmlElements.js";
 
-export const runCalculator = () => {
-  let type = "";
-  let fn = "";
-  let sn = "";
-  const history = [];
+/*
+* Tomar numeros
+* si es 0 solo no tomar o sobreescribir
+* Si cambias el resultado directamente se sobrescribe
+* Escribir en la aplicacion
+* Mismas limitaciones que la anterior aplicacion
+* Cuando cambias el numero
 
-  const setFn = (value) => {
-    fn = value;
-    setBtnClear(fn == "" ? true : false);
+*/
+
+export class Calculator {
+  type = "";
+  a = "";
+  b = "";
+  history = [];
+
+  constructor() {
+    setEvents(
+      this.handleNum,
+      this.handleType,
+      this.handleResult,
+      this.handleRestart,
+      this.handleRemoval,
+      this.handleInput,
+      this.resetHistory,
+      this.takefromHistory,
+    );
+    setHistoryInput(this.a, this.b, this.type);
+    setDisplay(this.a, this.type, this.b);
+  }
+
+  setA = (value) => {
+    if ((this.a == "0" || this.a == "") && value == "0") return;
+    this.a = value;
   };
 
-  const setSn = (value) => {
-    sn = value;
-    setBtnClear(sn == "" ? true : false);
+  setB = (value) => {
+    if ((this.b == "0" || this.b == "") && value == "0") return;
+    this.b = value;
   };
 
-  const setType = (value) => {
-    type = value;
-    setBtnClear(type == "" ? true : false);
+  setType = (value) => {
+    if (value == "") return;
+    this.type = value;
   };
 
-  const handleNum = (cell) => {
+  handleNum = (cell) => {
     setError("");
     const value = cell.innerText;
-    let number = type ? sn : fn;
-    const addNum = type ? setSn : setFn;
+    let number = this.type ? this.b : this.a;
+
+    if ((number == "" || number == "0") && value == "0") return;
+
+    const setNumber = this.type ? this.setB : this.setA;
+
     number = `${number + value}`;
-    if (value == "0" && !type && (number == "0" || number == "")) return;
-    addNum(number);
-    setDisplay(fn, type, sn);
+
+    setNumber(number);
+
+    const isEmpty = number == "";
+
+    setDisplay(this.a, this.type, this.b);
+    setBtnClear(isEmpty);
   };
 
-  const handleType = (cell) => {
+  handleType = (cell) => {
     setError("");
-    const value = cell.innerText;
-    setType(value);
-    setDisplay(fn, type, sn);
+    const type = cell.innerText;
+    this.setType(type);
+    setDisplay(this.a, this.type, this.b);
   };
 
-  const handleResult = () => {
-    if (!type || !sn) return;
+  handleResult = () => {
+    if (!this.type || !this.b) return;
 
     const add = (a, b) => {
       return Number(a) + Number(b);
@@ -78,79 +111,82 @@ export const runCalculator = () => {
     try {
       setError("");
       const result =
-        type == "+"
-          ? add(fn, sn)
-          : type == "-"
-            ? sub(fn, sn)
-            : type == "x"
-              ? mul(fn, sn)
-              : div(fn, sn);
+        this.type == "+"
+          ? add(this.a, this.b)
+          : this.type == "-"
+            ? sub(this.a, this.b)
+            : this.type == "x"
+              ? mul(this.a, this.b)
+              : div(this.a, this.b);
 
       const pastType = {
-        a: fn,
-        b: sn,
-        type: type,
+        a: this.a,
+        b: this.b,
+        type: this.type,
       };
 
-      addHistory(fn, sn, type, result);
+      this.addHistory(this.a, this.b, this.type, result);
 
-      fn = result;
-      type = "";
-      sn = "";
+      this.a = result;
+      this.type = "";
+      this.b = "";
 
       setHistoryInput(pastType.a, pastType.b, pastType.type);
-      setDisplay(fn, type, sn);
+      setDisplay(this.a, this.type, this.b);
     } catch (error) {
       setError(error);
     }
   };
 
-  const takefromHistory = (element) => {
-    fn = element.dataset.result;
-    type = "";
-    sn = "";
+  takefromHistory = (element) => {
+    this.a = element.dataset.result;
+    this.type = "";
+    this.b = "";
     setHistoryInput(element.dataset.a, element.dataset.b, element.dataset.type);
-    setDisplay(fn, type, sn);
+    setDisplay(this.a, this.type, this.b);
   };
 
-  const addHistory = (a, b, type, result) => {
+  addHistory = (a, b, type, result) => {
     const h = { a, b, type, result };
-    history.push(h);
+    this.history.push(h);
+    setList(this.history);
+  };
+
+  resetHistory = () => {
+    this.history.length = 0;
     setList(history);
   };
 
-  const resetHistory = () => {
-    history.length = 0;
-    setList(history);
-  };
-
-  const handleRestart = (cell) => {
+  handleRestart = (cell) => {
     const content = cell.innerText;
     if (!content.includes("E")) {
-      fn = "";
-      type = "";
-      sn = "";
+      this.a = "";
+      this.b = "";
+      this.type = "";
+      setDisplay(this.a, this.type, this.b);
     }
-    const restartValue = type && !sn ? setType : type ? setSn : setFn;
+    const restartValue =
+      this.type && !this.b ? this.setType : this.type ? this.setB : this.setA;
     restartValue("");
     setError("");
-    setDisplay(fn, type, sn);
+    setBtnClear(true);
+    setDisplay(this.a, this.type, this.b);
   };
 
-  const handleRemoval = () => {
-    if (type && sn == "") {
-      type = "";
-      setDisplay(fn, type, sn);
+  handleRemoval = () => {
+    if (this.type && this.b == "") {
+      this.type = "";
+      setDisplay(this.a, this.type, this.b);
       return;
     }
-    let value = type ? sn : fn;
-    let removeNum = type ? setSn : setFn;
+    let value = this.type ? this.b : this.a;
+    let removeNum = this.type ? this.setB : this.setA;
     value = `${value}`.slice(0, -1);
     removeNum(value);
-    setDisplay(fn, type, sn);
+    setDisplay(this.a, this.type, this.b);
   };
 
-  const handleInput = (e) => {
+  handleInput = (e) => {
     setError("");
     let input = e.target.value;
     input = input.replace(/[^xX0-9+÷-]/g, "");
@@ -158,34 +194,18 @@ export const runCalculator = () => {
     for (const t of types) {
       if (input.includes(t)) {
         const content = input.split(t);
-        setFn(content[0].trim());
-        setSn(content[1].trim() || "");
-        setType(t);
-        setDisplay(fn, type, sn);
+        this.setA(content[0].trim());
+        this.setB(content[1].trim() || "");
+        this.setType(t);
+        setDisplay(this.a, this.type, this.b);
         return;
       }
     }
 
-    setSn("");
-    setType("");
-    setFn(input.trim());
-    setDisplay(fn, type, sn);
+    this.setB("");
+    this.setType("");
+    this.setA(input.trim());
+    setDisplay(this.a, this.type, this.b);
   };
 
-  const runApp = () => {
-    setEvents(
-      handleNum,
-      handleType,
-      handleResult,
-      handleRestart,
-      handleRemoval,
-      handleInput,
-      resetHistory,
-      takefromHistory,
-    );
-    setHistoryInput(fn, sn, type);
-    setDisplay(fn, type, sn);
-  };
-
-  runApp();
-};
+}

@@ -1,3 +1,4 @@
-import { runCalculator } from "./calculator.js";
+import { Calculator } from "./calculator.js";
 
-runCalculator();
+const cal = new Calculator();
+//runCalculator();
