@@ -21,6 +21,7 @@ export class Calculator {
   type = "";
   a = "";
   b = "";
+  hasResult = false;
   history = [];
 
   constructor() {
@@ -53,12 +54,23 @@ export class Calculator {
     this.type = value;
   };
 
+  checkResult = () => {
+    const isOverwritten = !this.type && this.hasResult;
+
+    if (isOverwritten) {
+      this.hasResult = false;
+      setHistoryInput("", "", "");
+    }
+  };
+
   handleNum = (cell) => {
     setError("");
     const value = cell.innerText;
     let number = this.type ? this.b : this.a;
 
-    if ((number == "0") && value == "0") return;
+    this.checkResult();
+
+    if (number == "0" && value == "0") return;
 
     const setNumber = this.type ? this.setB : this.setA;
 
@@ -133,6 +145,7 @@ export class Calculator {
       this.a = String(result);
       this.type = "";
       this.b = "";
+      this.hasResult = true;
 
       setHistoryInput(pastType.a, pastType.b, pastType.type);
       setDisplay(this.a, this.type, this.b);
@@ -173,6 +186,8 @@ export class Calculator {
     restartValue("");
     setError("");
     setBtnClear(true);
+    this.hasResult = false;
+    setHistoryInput("", "", "");
     setDisplay(this.a, this.type, this.b);
   };
 
@@ -181,6 +196,8 @@ export class Calculator {
     const setNumber = this.type ? this.setB : this.setA;
 
     if (!number) return;
+
+    this.checkResult();
 
     number = `${number.slice(0, -1)}`;
 
