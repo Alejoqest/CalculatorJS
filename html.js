@@ -10,8 +10,8 @@ export const setBtnClear = (isEmpty) => {
   elements.resetBtn.innerText = isEmpty ? "C" : "CE";
 };
 
-export const setHistoryInput = (fn, sn, type) => {
-  const history = `${fn} ${type} ${sn}`;
+export const setHistoryInput = (a, b, type) => {
+  const history = `${a} ${type} ${b} ${(a && b) ? '=' : ''}`;
   elements.historyDisplay.value = history;
 };
 
