@@ -33,7 +33,7 @@ export class Calculator {
       this.handleRemoval,
       this.handleInput,
       this.resetHistory,
-      this.takefromHistory,
+      this.takeFromHistory,
     );
     setHistoryInput(this.a, this.b, this.type);
     setDisplay(this.a, this.type, this.b);
@@ -154,10 +154,11 @@ export class Calculator {
     }
   };
 
-  takefromHistory = (element) => {
+  takeFromHistory = (element) => {
     this.a = element.dataset.result;
     this.type = "";
     this.b = "";
+    this.hasResult = true;
     setHistoryInput(element.dataset.a, element.dataset.b, element.dataset.type);
     setDisplay(this.a, this.type, this.b);
   };
