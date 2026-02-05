@@ -214,20 +214,23 @@ export class Calculator {
     let input = e.target.value;
     input = input.replace(/[^xX0-9+÷-]/g, "");
     const types = ["+", "-", "x", "÷"];
+    this.setType('');
+
     for (const t of types) {
-      if (input.includes(t)) {
-        const content = input.split(t);
-        this.setA(content[0].trim());
-        this.setB(content[1].trim() || "");
-        this.setType(t);
-        setDisplay(this.a, this.type, this.b);
-        return;
-      }
+      if (input.includes(t)) this.setType(t);
     }
 
-    this.setB("");
-    this.setType("");
-    this.setA(input.trim());
+    const text = input.split(this.type);
+    const aSplit = this.type ? text[0].trim() : input.trim();
+
+    if (this.a != aSplit) {
+      this.hasResult = false;
+      setHistoryInput("", "", "");
+    }
+
+    this.setA(aSplit);
+    this.type && text[1] ? this.setB(text[1].trim()) : this.setB("");
+
     setDisplay(this.a, this.type, this.b);
   };
 }
