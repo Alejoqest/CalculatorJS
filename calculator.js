@@ -58,7 +58,7 @@ export class Calculator {
     const value = cell.innerText;
     let number = this.type ? this.b : this.a;
 
-    if ((number == "" || number == "0") && value == "0") return;
+    if ((number == "0") && value == "0") return;
 
     const setNumber = this.type ? this.setB : this.setA;
 
@@ -76,11 +76,14 @@ export class Calculator {
     setError("");
     const type = cell.innerText;
     this.setType(type);
+    if (!this.a) this.setA("0");
     setDisplay(this.a, this.type, this.b);
   };
 
   handleResult = () => {
-    if (!this.type || !this.b) return;
+    if (!this.type) return;
+
+    if (!this.b) this.setB("0");
 
     const add = (a, b) => {
       return Number(a) + Number(b);
@@ -127,7 +130,7 @@ export class Calculator {
 
       this.addHistory(this.a, this.b, this.type, result);
 
-      this.a = result;
+      this.a = String(result);
       this.type = "";
       this.b = "";
 
@@ -176,6 +179,8 @@ export class Calculator {
   handleRemoval = () => {
     let number = this.type ? this.b : this.a;
     const setNumber = this.type ? this.setB : this.setA;
+
+    if (!number) return;
 
     number = `${number.slice(0, -1)}`;
 
