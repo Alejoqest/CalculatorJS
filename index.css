@@ -180,7 +180,9 @@ input:focus {
 
 .history-item {
   text-align: end;
-  margin: 10px 20px;
+  padding: 10px 20px;
+  margin: 5px 0px;
+  transition: .25s all;
 }
 
 .history-item > h2, .history-item > h3, .history-list > p {
@@ -209,7 +211,7 @@ input:focus {
   transition: .25s all;
 }
 
-.history-btn:hover {
+.history-btn:hover, .history-item:hover  {
   background-color: var(--bt-bg-c);
   border-radius: 5px;
 }
