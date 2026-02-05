@@ -1,8 +1,8 @@
 import { elements } from "./htmlElements.js";
 
-export const setDisplay = (fn, op, ln) => {
+export const setDisplay = (a, type, b) => {
   elements.display.value = `${
-    (fn ? fn : "0") + (op ? ` ${op}` : "") + (ln ? ` ${ln}` : "")
+    (a ? a : "0") + (type ? ` ${type}` : "") + (b && type && a ? ` ${b}` : (!b && type && a)? ` 0`: "")
   }`;
 };
 

@@ -39,12 +39,12 @@ export class Calculator {
   }
 
   setA = (value) => {
-    if ((this.a == "0" || this.a == "") && value == "0") return;
+    //if ((this.a == "0" || this.a == "") && value == "0") return;
     this.a = value;
   };
 
   setB = (value) => {
-    if ((this.b == "0" || this.b == "") && value == "0") return;
+    //if ((this.b == "0" || this.b == "") && value == "0") return;
     this.b = value;
   };
 
@@ -154,7 +154,7 @@ export class Calculator {
 
   resetHistory = () => {
     this.history.length = 0;
-    setList(this.history);    
+    setList(this.history);
   };
 
   handleRestart = (cell) => {
@@ -174,16 +174,17 @@ export class Calculator {
   };
 
   handleRemoval = () => {
-    if (this.type && this.b == "") {
-      this.type = "";
-      setDisplay(this.a, this.type, this.b);
-      return;
-    }
-    let value = this.type ? this.b : this.a;
-    let removeNum = this.type ? this.setB : this.setA;
-    value = `${value}`.slice(0, -1);
-    removeNum(value);
+    let number = this.type ? this.b : this.a;
+    const setNumber = this.type ? this.setB : this.setA;
+
+    number = `${number.slice(0, -1)}`;
+
+    setNumber(number);
+
+    const isEmpty = number == "";
+
     setDisplay(this.a, this.type, this.b);
+    setBtnClear(isEmpty);
   };
 
   handleInput = (e) => {
@@ -207,5 +208,4 @@ export class Calculator {
     this.setA(input.trim());
     setDisplay(this.a, this.type, this.b);
   };
-
 }
