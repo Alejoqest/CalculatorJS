@@ -231,7 +231,11 @@ export class Calculator {
       if (input.includes(t)) this.setType(t);
     }
 
-    const text = input.split(this.type);
+    let text = input.split(this.type);
+    text = text.map((v) => {
+      return v.replace(/^0+/, "");
+    });
+
     const aSplit = this.type ? text[0].trim() : input.trim();
 
     if (this.a != aSplit) {
