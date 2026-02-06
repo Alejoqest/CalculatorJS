@@ -50,7 +50,7 @@ export class Calculator {
   };
 
   setType = (value) => {
-    if (value == "") return;
+    //if (value == "") return;
     this.type = value;
   };
 
@@ -175,20 +175,17 @@ export class Calculator {
   };
 
   handleRestart = (cell) => {
+    setError("");
     const content = cell.innerText;
     if (!content.includes("E")) {
-      this.a = "";
-      this.b = "";
-      this.type = "";
-      setDisplay(this.a, this.type, this.b);
+      this.setB("");
+      this.setType("");
+      this.hasResult = false;
+      setHistoryInput("", "", "");
     }
-    const restartValue =
-      this.type && !this.b ? this.setType : this.type ? this.setB : this.setA;
-    restartValue("");
-    setError("");
+    const setRestart = this.type ? this.setB : this.setA;
+    setRestart("");
     setBtnClear(true);
-    this.hasResult = false;
-    setHistoryInput("", "", "");
     setDisplay(this.a, this.type, this.b);
   };
 
@@ -215,7 +212,7 @@ export class Calculator {
     let input = e.target.value;
     input = input.replace(/[^xX0-9+÷-]/g, "");
     const types = ["+", "-", "x", "÷"];
-    this.setType('');
+    this.setType("");
 
     for (const t of types) {
       if (input.includes(t)) this.setType(t);
