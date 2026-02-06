@@ -29,7 +29,6 @@ export class Calculator {
       const storage = localStorage.getItem("history");
       if (storage) {
         this.history = JSON.parse(storage);
-        console.log(storage);
         setList(this.history);
       }
     }
@@ -50,17 +49,14 @@ export class Calculator {
   }
 
   setA = (value) => {
-    //if ((this.a == "0" || this.a == "") && value == "0") return;
     this.a = value;
   };
 
   setB = (value) => {
-    //if ((this.b == "0" || this.b == "") && value == "0") return;
     this.b = value;
   };
 
   setType = (value) => {
-    //if (value == "") return;
     this.type = value;
   };
 
