@@ -25,6 +25,15 @@ export class Calculator {
   history = [];
 
   constructor() {
+    const getHistory = () => {
+      const storage = localStorage.getItem("history");
+      if (storage) {
+        this.history = JSON.parse(storage);
+        console.log(storage);
+        setList(this.history);
+      }
+    }
+
     setEvents(
       this.handleNum,
       this.handleType,
@@ -37,6 +46,7 @@ export class Calculator {
     );
     setHistoryInput(this.a, this.b, this.type);
     setDisplay(this.a, this.type, this.b);
+    getHistory();
   }
 
   setA = (value) => {
@@ -53,6 +63,11 @@ export class Calculator {
     //if (value == "") return;
     this.type = value;
   };
+
+  setHistoryStorage = () => {
+    const storage = JSON.stringify(this.history);
+    localStorage.setItem("history", storage);
+  }
 
   checkResult = () => {
     const isOverwritten = !this.type && this.hasResult;
@@ -167,11 +182,13 @@ export class Calculator {
     const h = { a, b, type, result };
     this.history.push(h);
     setList(this.history);
+    this.setHistoryStorage();
   };
 
   resetHistory = () => {
     this.history.length = 0;
     setList(this.history);
+    this.setHistoryStorage()
   };
 
   handleRestart = (cell) => {
