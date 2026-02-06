@@ -1,6 +1,6 @@
 import { elements } from "./htmlElements.js";
 
-export const setDisplay = (a, type, b) => {
+export const setDisplay = (a, b, type) => {
   elements.display.value = `${
     (a ? a : "0") + (type ? ` ${type}` : "") + (b && type && a ? ` ${b}` : (!b && type && a)? ` 0`: "")
   }`;
@@ -10,13 +10,13 @@ export const setBtnClear = (isEmpty) => {
   elements.resetBtn.innerText = isEmpty ? "C" : "CE";
 };
 
-export const setHistoryInput = (a, b, type) => {
+export const setHistoryInput = (a = "", b = "", type = "") => {
   const history = `${a} ${type} ${b} ${(a && b) ? '=' : ''}`;
   elements.historyDisplay.value = history;
 };
 
 
-export const setList = (history) => {
+export const setHistoryList = (history) => {
   elements.historyList.innerHTML = '';
   
   if (!history.length) {
@@ -53,7 +53,7 @@ const createHistoryElement = (data, index = 0) => {
   return div;
 }
 
-export const setError = (error) => {
+export const setError = (error = "") => {
   elements.display.setCustomValidity(error);
   elements.error.innerText = error;
 };

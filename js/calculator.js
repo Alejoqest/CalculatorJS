@@ -3,7 +3,7 @@ import {
   setDisplay,
   setError,
   setHistoryInput,
-  setList,
+  setHistoryList,
 } from "./html.js";
 import { setEvents } from "./htmlElements.js";
 
@@ -29,9 +29,9 @@ export class Calculator {
       const storage = localStorage.getItem("history");
       if (storage) {
         this.history = JSON.parse(storage);
-        setList(this.history);
+        setHistoryList(this.history);
       }
-    }
+    };
 
     setEvents(
       this.handleNum,
@@ -41,10 +41,10 @@ export class Calculator {
       this.handleRemoval,
       this.handleInput,
       this.resetHistory,
-      this.takeFromHistory,
+      this.getFromHistory,
     );
     setHistoryInput(this.a, this.b, this.type);
-    setDisplay(this.a, this.type, this.b);
+    setDisplay(this.a, this.b, this.type);
     getHistory();
   }
 
@@ -63,19 +63,19 @@ export class Calculator {
   setHistoryStorage = () => {
     const storage = JSON.stringify(this.history);
     localStorage.setItem("history", storage);
-  }
+  };
 
   checkResult = () => {
     const isOverwritten = !this.type && this.hasResult;
 
     if (isOverwritten) {
       this.hasResult = false;
-      setHistoryInput("", "", "");
+      setHistoryInput();
     }
   };
 
   handleNum = (cell) => {
-    setError("");
+    setError();
     const value = cell.innerText;
     let number = this.type ? this.b : this.a;
 
@@ -91,16 +91,16 @@ export class Calculator {
 
     const isEmpty = number == "";
 
-    setDisplay(this.a, this.type, this.b);
+    setDisplay(this.a, this.b, this.type);
     setBtnClear(isEmpty);
   };
 
   handleType = (cell) => {
-    setError("");
+    setError();
     const type = cell.innerText;
     this.setType(type);
     if (!this.a) this.setA("0");
-    setDisplay(this.a, this.type, this.b);
+    setDisplay(this.a, this.b, this.type);
   };
 
   handleResult = () => {
@@ -135,7 +135,7 @@ export class Calculator {
     };
 
     try {
-      setError("");
+      setError();
       const result =
         this.type == "+"
           ? add(this.a, this.b)
@@ -153,53 +153,53 @@ export class Calculator {
 
       this.addHistory(this.a, this.b, this.type, result);
 
-      this.a = String(result);
-      this.type = "";
-      this.b = "";
+      this.setA(String(result));
+      this.setType("");
+      this.setB("");
       this.hasResult = true;
 
       setHistoryInput(pastType.a, pastType.b, pastType.type);
-      setDisplay(this.a, this.type, this.b);
+      setDisplay(this.a, this.b, this.type);
     } catch (error) {
       setError(error);
     }
   };
 
-  takeFromHistory = (element) => {
-    this.a = element.dataset.result;
-    this.type = "";
-    this.b = "";
+  getFromHistory = (element) => {
+    this.setA(element.dataset.result);
+    this.setType("");
+    this.setB("");
     this.hasResult = true;
     setHistoryInput(element.dataset.a, element.dataset.b, element.dataset.type);
-    setDisplay(this.a, this.type, this.b);
+    setDisplay(this.a, this.b, this.type);
   };
 
   addHistory = (a, b, type, result) => {
     const h = { a, b, type, result };
     this.history.push(h);
-    setList(this.history);
+    setHistoryList(this.history);
     this.setHistoryStorage();
   };
 
   resetHistory = () => {
     this.history.length = 0;
-    setList(this.history);
-    this.setHistoryStorage()
+    setHistoryList(this.history);
+    this.setHistoryStorage();
   };
 
   handleRestart = (cell) => {
-    setError("");
+    setError();
     const content = cell.innerText;
     if (!content.includes("E")) {
       this.setB("");
       this.setType("");
       this.hasResult = false;
-      setHistoryInput("", "", "");
+      setHistoryInput();
     }
     const setRestart = this.type ? this.setB : this.setA;
     setRestart("");
     setBtnClear(true);
-    setDisplay(this.a, this.type, this.b);
+    setDisplay(this.a, this.b, this.type);
   };
 
   handleRemoval = () => {
@@ -216,12 +216,12 @@ export class Calculator {
 
     const isEmpty = number == "";
 
-    setDisplay(this.a, this.type, this.b);
+    setDisplay(this.a, this.b, this.type);
     setBtnClear(isEmpty);
   };
 
   handleInput = (e) => {
-    setError("");
+    setError();
     let input = e.target.value;
     input = input.replace(/[^xX0-9+÷-]/g, "");
     const types = ["+", "-", "x", "÷"];
@@ -236,12 +236,12 @@ export class Calculator {
 
     if (this.a != aSplit) {
       this.hasResult = false;
-      setHistoryInput("", "", "");
+      setHistoryInput();
     }
 
     this.setA(aSplit);
     this.type && text[1] ? this.setB(text[1].trim()) : this.setB("");
 
-    setDisplay(this.a, this.type, this.b);
+    setDisplay(this.a, this.b, this.type);
   };
 }
