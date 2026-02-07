@@ -62,11 +62,12 @@ If you want to fork the project.
 
 1. Clone the repository.
     ```
-    git clone [link]
+    git clone https://github.com/Alejoqest/CalculatorJS.git
     ```
 2. Navigate to the folder.
    ```
-   cd [folder]
+   cd CalculatorJS
+   ```
 3. Open ```ìndex.tml``` in your browser.
 
 ## Thank you for reading!
