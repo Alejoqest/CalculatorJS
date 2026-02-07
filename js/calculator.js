@@ -81,7 +81,7 @@ export class Calculator {
 
     this.checkResult();
 
-    if (number == "0" && value == "0") return;
+    if ((number == "" || number == "0") && value == "0") return;
 
     const setNumber = this.type ? this.setB : this.setA;
 
