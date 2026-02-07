@@ -24,7 +24,27 @@ body {
   align-items: center;
   background-color: var(--bg);
   gap: 15px;
+  flex-wrap: wrap;
 }
+
+.credits-section {
+  width: 100%;
+  text-align: center;
+}
+
+.credits-section > h3 {
+  color: var(--f);
+}
+
+.credits-section > h3 > a {
+  color: var(--f-t);
+  text-decoration: underline;
+}
+
+.credits-section > h3 > a:hover {
+  color: var(--f);
+}
+
 
 .body {
   width: 50%;
