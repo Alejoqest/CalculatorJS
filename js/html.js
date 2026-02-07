@@ -21,7 +21,7 @@ export const setHistoryList = (history) => {
   
   if (!history.length) {
     const emptyWarn = document.createElement("p");
-    emptyWarn.innerText = 'No hay historial todavia';
+    emptyWarn.innerText = 'No hay historial todavía.';
     elements.historyList.append(emptyWarn);
     return;
   }
