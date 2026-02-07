@@ -28,7 +28,7 @@ The app is in the Spanish language for ease when coding.
 
 ## Usage
 
-You can access the calculator by simply visiting the deployed web site.
+You can access the calculator by simply visiting the [deployed web site](https://calculator-aq7.netlify.app/).
 
 By simply pressing the buttons you can enter you mathematical expressions and use the calculator to perform calculations to get the results.
 
