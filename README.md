@@ -2,9 +2,9 @@
 
 A calculator app made by [Alejoqest](https://github.com/Alejoqest).
 
-### Table of contents
+## Table of contents
 - [Calculator](#calculator)
-    - [Table of contents](#table-of-contents)
+  - [Table of contents](#table-of-contents)
   - [Overview](#overview)
     - [Build with:](#build-with)
   - [Usage](#usage)
@@ -68,7 +68,7 @@ If you want to fork the project.
    ```
    cd CalculatorJS
    ```
-3. Open ```ìndex.tml``` in your browser.
+3. Open ```ìndex.html``` in your browser.
 
 ## Thank you for reading!
 
